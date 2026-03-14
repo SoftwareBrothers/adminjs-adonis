@@ -36,6 +36,7 @@ export const databaseTypeToAdminType: TypeConverter = (columnType: string) => {
     case 'float':
     case 'double':
     case 'decimal':
+    case 'numeric':
     case 'dec':
       return 'float'
 
@@ -52,6 +53,8 @@ export const databaseTypeToAdminType: TypeConverter = (columnType: string) => {
 
     case 'datetime':
     case 'timestamp':
+    case 'timestamp with time zone':
+    case 'timestamptz':
       return 'datetime'
     case 'uuid':
       return 'uuid'
